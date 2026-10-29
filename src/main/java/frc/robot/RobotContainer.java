@@ -5,8 +5,8 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.CompressorGroup;
 import frc.robot.subsystems.Drivetrain;
-import edu.wpi.first.wpilibj.Compressor;
 import edu.wpi.first.wpilibj.PneumaticsModuleType;
 // import frc.robot.commands.Autos;
 // import frc.robot.commands.ExampleCommand;
@@ -30,7 +30,7 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   // private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final Drivetrain drivetrain = new Drivetrain();
-  private final Compressor compressor = new Compressor(PneumaticsModuleType.CTREPCM);
+  private final CompressorGroup compressors = new CompressorGroup(PneumaticsModuleType.CTREPCM, new int[] {});
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController driverController = new CommandXboxController(
@@ -74,7 +74,7 @@ public class RobotContainer {
     // pressed,
     // cancelling on release.
     // m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
-    driverController.a().whileTrue(Commands.run(() -> System.out.println(compressor.getCurrent())));
+    driverController.a().whileTrue(Commands.run(() -> System.out.println(compressors.getCompressorByIndex(0).getCurrent())));
   }
 
   /**
